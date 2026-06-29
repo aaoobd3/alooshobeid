@@ -1,0 +1,15 @@
+# Suggested dependencies — add, remove, or replace freely.
+# Nothing here is mandatory; use the stack you're most productive in.
+
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+python-dotenv>=1.0
+
+# Embeddings + vector store (local-friendly defaults)
+sentence-transformers>=2.2.2
+chromadb>=0.4.22
+
+# Optional helpers
+tiktoken>=0.5      # token-aware chunking
+pytest>=8.0        # if you write tests
