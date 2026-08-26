@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grounded Iframe Chat — PoC</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◒</span>
+        <span>Grounded Iframe Chat</span>
+        <span class="tag">PoC</span>
+      </div>
+      <form id="url-form" class="url-form">
+        <input
+          id="url-input"
+          type="text"
+          placeholder="Paste a dashboard URL (e.g. https://demo.example.com/dashboard)"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn primary">Load</button>
+      </form>
+      <div class="actions">
+        <button id="inspect-toggle" class="btn" title="Hover elements in the page and add them to context">
+          ⌖ Inspect
+        </button>
+        <button id="rescan" class="btn" title="Re-read the page's visible text">↻ Re-scan</button>
+        <button id="settings-btn" class="btn icon" title="Settings / system prompt">⚙</button>
+      </div>
+    </header>
+
+    <main class="split">
+      <section class="pane left">
+        <div id="frame-placeholder" class="placeholder">
+          <div>
+            <h2>Load a page to begin</h2>
+            <p>
+              The site opens here in an iframe (served through a local proxy so it can be inspected).
+              The assistant on the right answers <strong>only</strong> from what it can see: the page
+              text, components you add, and the API calls the page makes.
+            </p>
+          </div>
+        </div>
+        <iframe id="frame" title="Target site" referrerpolicy="no-referrer"></iframe>
+      </section>
+
+      <section class="pane right">
+        <div class="context-bar" id="context-bar">
+          <div class="ctx-chip" id="chip-page" title="Page text captured">📄 <span>no page</span></div>
+          <div class="ctx-chip" id="chip-elements" title="Components you added">⊕ <span>0</span></div>
+          <div class="ctx-chip" id="chip-network" title="API calls captured">🛰 <span>0</span></div>
+          <button id="ctx-detail-btn" class="btn tiny" title="Inspect captured context">details</button>
+          <button id="clear-context" class="btn tiny" title="Clear added elements & captured calls">clear</button>
+        </div>
+
+        <div id="chat" class="chat">
+          <div class="msg assistant intro">
+            <div class="bubble">
+              I answer strictly from what's on the loaded page. Load a dashboard, optionally add a
+              component with <strong>Inspect</strong>, then ask me things like “What does this metric
+              mean?” or “Where does this number come from?”. I'll cite <code>[PAGE]</code>,
+              <code>[ELEMENT]</code> or <code>[API …]</code> for every claim.
+            </div>
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <textarea id="chat-input" rows="1" placeholder="Ask about the dashboard…"></textarea>
+          <button type="submit" class="btn primary" id="send-btn">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Settings modal -->
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Settings</h3>
+          <button id="settings-close" class="btn icon">✕</button>
+        </div>
+        <label class="field">
+          <span>System prompt <em>(added on top of the built-in grounding rules)</em></span>
+          <textarea id="system-prompt" rows="8" placeholder="e.g. You are a friendly product analyst. Prefer bullet points. Explain acronyms."></textarea>
+        </label>
+        <p class="hint">
+          Grounding is always enforced — this prompt shapes tone/behaviour but cannot override the
+          rule that answers come only from the page.
+        </p>
+        <div class="modal-foot">
+          <button id="settings-save" class="btn primary">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Context details drawer -->
+    <div id="ctx-modal" class="modal hidden">
+      <div class="modal-card wide">
+        <div class="modal-head">
+          <h3>Captured context</h3>
+          <button id="ctx-close" class="btn icon">✕</button>
+        </div>
+        <div id="ctx-body" class="ctx-body"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
